@@ -1,0 +1,59 @@
+{
+  "name": "aster-lang",
+  "displayName": "Aster Language",
+  "description": "Syntax highlighting and language support for the Aster programming language",
+  "version": "0.1.0",
+  "publisher": "brianp",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brianp/aster-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "aster",
+    "programming language",
+    "syntax highlighting"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:aster"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "aster",
+        "aliases": ["Aster", "aster"],
+        "extensions": [".aster", ".astr"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/aster-light.png",
+          "dark": "./icons/aster-dark.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "aster",
+        "scopeName": "source.aster",
+        "path": "./syntaxes/aster.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.0"
+  }
+}
