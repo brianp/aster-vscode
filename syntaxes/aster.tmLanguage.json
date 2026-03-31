@@ -1,0 +1,282 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Aster",
+  "scopeName": "source.aster",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#string" },
+    { "include": "#definition" },
+    { "include": "#keyword" },
+    { "include": "#type" },
+    { "include": "#literal" },
+    { "include": "#function-call" },
+    { "include": "#operator" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.aster",
+          "match": "#.*$",
+          "captures": {
+            "0": {
+              "patterns": [
+                {
+                  "name": "keyword.todo.aster",
+                  "match": "\\b(TODO|FIXME|HACK|NOTE|BUG|XXX|PERF|SAFETY)\\b"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.aster",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.aster",
+              "match": "\\\\[ntr0\\\\\"{}]"
+            },
+            {
+              "name": "meta.interpolation.aster",
+              "begin": "\\{",
+              "end": "\\}",
+              "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.aster" } },
+              "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.aster" } },
+              "patterns": [
+                { "include": "source.aster" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "definition": {
+      "patterns": [
+        {
+          "comment": "Function definition",
+          "match": "\\b(def)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.def.aster" },
+            "2": { "name": "entity.name.function.aster" }
+          }
+        },
+        {
+          "comment": "Class definition",
+          "match": "\\b(class)\\s+([A-Z][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.class.aster" },
+            "2": { "name": "entity.name.type.class.aster" }
+          }
+        },
+        {
+          "comment": "Trait definition",
+          "match": "\\b(trait)\\s+([A-Z][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.trait.aster" },
+            "2": { "name": "entity.name.type.trait.aster" }
+          }
+        },
+        {
+          "comment": "Enum definition",
+          "match": "\\b(enum)\\s+([A-Z][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.enum.aster" },
+            "2": { "name": "entity.name.type.enum.aster" }
+          }
+        },
+        {
+          "comment": "Variable binding",
+          "match": "\\b(let)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.let.aster" },
+            "2": { "name": "variable.other.aster" }
+          }
+        },
+        {
+          "comment": "Constant binding",
+          "match": "\\b(const)\\s+([A-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.const.aster" },
+            "2": { "name": "variable.other.constant.aster" }
+          }
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.control.conditional.aster",
+          "match": "\\b(if|elif|else|match)\\b"
+        },
+        {
+          "name": "keyword.control.loop.aster",
+          "match": "\\b(for|while|break|continue|in)\\b"
+        },
+        {
+          "name": "keyword.control.flow.aster",
+          "match": "\\b(return|throw)\\b"
+        },
+        {
+          "name": "keyword.control.import.aster",
+          "match": "\\b(use|as)\\b"
+        },
+        {
+          "name": "keyword.control.async.aster",
+          "match": "\\b(async|blocking|detached|resolve)\\b"
+        },
+        {
+          "name": "keyword.other.aster",
+          "match": "\\b(includes|extends)\\b"
+        },
+        {
+          "name": "keyword.control.exception.aster",
+          "match": "\\b(throws|catch)\\b"
+        },
+        {
+          "name": "storage.modifier.aster",
+          "match": "\\b(pub)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.aster",
+          "match": "\\b(and|or|not)\\b"
+        }
+      ]
+    },
+    "type": {
+      "patterns": [
+        {
+          "name": "support.type.builtin.aster",
+          "match": "\\b(Int|Float|Bool|String|Void|Nil|Never)\\b"
+        },
+        {
+          "name": "support.type.collection.aster",
+          "match": "\\b(List|Map|Set|Task|Fn)\\b"
+        },
+        {
+          "comment": "User-defined type (capitalized identifier)",
+          "name": "entity.name.type.aster",
+          "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "literal": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.aster",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.nil.aster",
+          "match": "\\b(nil)\\b"
+        },
+        {
+          "name": "constant.numeric.float.aster",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.aster",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "comment": "Method call: .method(",
+          "match": "\\.([a-z_][a-zA-Z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": { "name": "entity.name.function.method.aster" }
+          }
+        },
+        {
+          "comment": "Function call: func(",
+          "match": "\\b([a-z_][a-zA-Z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": { "name": "entity.name.function.call.aster" }
+          }
+        },
+        {
+          "comment": "Named argument: name:",
+          "match": "\\b([a-z_][a-zA-Z0-9_]*)\\s*:",
+          "captures": {
+            "1": { "name": "variable.parameter.aster" }
+          }
+        },
+        {
+          "comment": "Member access: .field",
+          "match": "\\.([a-z_][a-zA-Z0-9_]*)\\b(?!\\s*\\()",
+          "captures": {
+            "1": { "name": "variable.other.member.aster" }
+          }
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.aster",
+          "match": "->|=>"
+        },
+        {
+          "name": "keyword.operator.comparison.aster",
+          "match": "==|!=|<=|>="
+        },
+        {
+          "name": "keyword.operator.range.aster",
+          "match": "\\.\\.=?"
+        },
+        {
+          "name": "keyword.operator.arithmetic.aster",
+          "match": "\\*\\*|[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.comparison.aster",
+          "match": "[<>]"
+        },
+        {
+          "name": "keyword.operator.assignment.aster",
+          "match": "(?<![=!<>])=(?![=>])"
+        },
+        {
+          "name": "keyword.operator.error-propagation.aster",
+          "match": "!"
+        },
+        {
+          "name": "keyword.operator.nullable.aster",
+          "match": "\\?"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.bracket.round.aster",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.bracket.square.aster",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.bracket.curly.aster",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.separator.aster",
+          "match": "[,.]"
+        },
+        {
+          "name": "punctuation.separator.colon.aster",
+          "match": ":"
+        }
+      ]
+    }
+  }
+}
